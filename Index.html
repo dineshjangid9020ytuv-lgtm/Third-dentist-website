@@ -1,0 +1,2440 @@
+I’ve treated the screenshot as the visual blueprint: **hero copy on the left, one cinematic image on the right, a dark black-and-gold palette, a stats-style panel, and a credentials strip**. I’ve left metrics, credentials, patient stories and clinic contact details as unfilled placeholders rather than inventing claims.
+
+Since you specified **demo website only**, this is a front-end prototype—not a full-stack booking, patient or admin system. Save it as `index.html` and open it in a browser.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080908">
+  <meta name="description" content="A premium dental clinic website demo. Clinic details and services are placeholders.">
+  <meta property="og:title" content="Clinic Name | Dental care, considered">
+  <meta property="og:description" content="A black-and-gold dental clinic website demo.">
+  <title>Clinic Name | Dental care, considered</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <style>
+    :root {
+      --black: #080908;
+      --black-soft: #0d0f0e;
+      --panel: #111310;
+      --panel-light: #191b18;
+      --ivory: #f4f0e8;
+      --muted: #aaa79f;
+      --muted-dark: #777970;
+      --gold: #d3a63e;
+      --gold-light: #ecd08a;
+      --gold-dark: #9f7625;
+      --green: #254a3f;
+      --line: rgba(244, 240, 232, .13);
+      --line-gold: rgba(211, 166, 62, .28);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(39, 58, 47, .12), transparent 32rem),
+        var(--black);
+      font: 400 15px/1.7 var(--sans);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    p, h1, h2, h3 { margin-top: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    ::selection { color: var(--black); background: var(--gold-light); }
+
+    .container {
+      width: min(var(--container), calc(100% - 54px));
+      margin-inline: auto;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 200;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--black);
+      background: var(--gold-light);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 17px;
+      color: var(--gold-light);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+    .section {
+      padding: 108px 0;
+      scroll-margin-top: 82px;
+    }
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 43px;
+    }
+    .section-heading h2 {
+      margin: 0 0 15px;
+      font: 500 clamp(2.4rem, 5vw, 4.2rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-heading > p:last-child {
+      max-width: 610px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 51px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--black);
+      background: var(--gold);
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--gold-light);
+      box-shadow: 0 10px 27px rgba(211, 166, 62, .16);
+    }
+    .button:active { transform: translateY(0); }
+    .button-outline {
+      border-color: rgba(244, 240, 232, .45);
+      color: var(--ivory);
+      background: transparent;
+    }
+    .button-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--black);
+      background: var(--gold-light);
+    }
+    .button-quiet {
+      min-height: auto;
+      padding: 6px 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--gold-light);
+      background: transparent;
+      font-size: .76rem;
+    }
+    .button-quiet:hover {
+      color: white;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+    }
+    .button-small { min-height: 41px; padding-inline: 17px; font-size: .72rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      border-bottom: 1px solid transparent;
+      background: rgba(8, 9, 8, .88);
+      backdrop-filter: blur(18px);
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .site-header.is-scrolled {
+      border-color: var(--line);
+      background: rgba(8, 9, 8, .97);
+    }
+    .nav-shell {
+      position: relative;
+      display: flex;
+      min-height: 79px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 27px;
+    }
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(211, 166, 62, .72);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font: italic 500 1.4rem/1 var(--serif);
+    }
+    .brand-copy { display: grid; line-height: 1.1; }
+    .brand-copy strong {
+      font: 500 .75rem/1.2 var(--serif);
+      letter-spacing: .17em;
+    }
+    .brand-copy small {
+      margin-top: 5px;
+      color: var(--gold);
+      font-size: .52rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .main-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .main-nav a,
+    .phone-link,
+    .portal-link {
+      position: relative;
+      padding: 8px 0;
+      border: 0;
+      color: #c7c4bc;
+      background: transparent;
+      font-size: .69rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      left: 0;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .2s ease;
+    }
+    .main-nav a:hover::after,
+    .main-nav a.active::after { transform: scaleX(1); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .phone-link:hover, .portal-link:hover { color: var(--gold-light); }
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-lines, .menu-lines::before, .menu-lines::after {
+      display: block;
+      width: 17px;
+      height: 1px;
+      background: var(--ivory);
+      content: "";
+      transition: transform .2s ease;
+    }
+    .menu-lines { position: relative; }
+    .menu-lines::before { position: absolute; top: -5px; }
+    .menu-lines::after { position: absolute; top: 5px; }
+    .menu-toggle[aria-expanded="true"] .menu-lines { background: transparent; }
+    .menu-toggle[aria-expanded="true"] .menu-lines::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-lines::after { top: 0; transform: rotate(-45deg); }
+
+    /* Reference-inspired hero: copy on the left, single image on the right */
+    .hero {
+      position: relative;
+      min-height: 785px;
+      overflow: hidden;
+      background: var(--black);
+      isolation: isolate;
+    }
+    .hero-media {
+      position: absolute;
+      z-index: -2;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 60%;
+      overflow: hidden;
+      background: #171915;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 43%;
+      filter: saturate(.76) contrast(1.06);
+      animation: photo-enter 1.1s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .hero-media::after {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--black) 0%, rgba(8,9,8,.96) 12%, rgba(8,9,8,.66) 42%, rgba(8,9,8,.1) 100%),
+        linear-gradient(0deg, var(--black) 0%, transparent 29%, rgba(8,9,8,.08) 80%);
+      content: "";
+      pointer-events: none;
+    }
+    @keyframes photo-enter {
+      from { opacity: .35; transform: scale(1.035); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .hero-layout {
+      display: flex;
+      min-height: inherit;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 76px;
+      padding-bottom: 26px;
+    }
+    .hero-copy {
+      width: min(560px, 56%);
+      margin-top: 47px;
+      padding-bottom: 42px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 25px;
+    }
+    .hero-pill {
+      padding: 6px 9px;
+      border: 1px solid rgba(244,240,232,.16);
+      border-radius: 99px;
+      color: #c6c2b9;
+      background: rgba(255,255,255,.025);
+      font-size: .55rem;
+      letter-spacing: .025em;
+    }
+    .hero-copy h1 {
+      max-width: 600px;
+      margin: 0 0 20px;
+      font: 400 clamp(3.6rem, 6.4vw, 6.15rem)/.98 var(--serif);
+      letter-spacing: -.06em;
+    }
+    .hero-copy h1 em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+    .hero-description {
+      max-width: 440px;
+      margin: 0 0 25px;
+      color: #bbb8b0;
+      font-size: .86rem;
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
+      color: var(--muted-dark);
+      font-size: .64rem;
+    }
+    .hero-note-mark {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line-gold);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: .68rem;
+    }
+    .photo-disclaimer {
+      position: absolute;
+      right: 15px;
+      bottom: 14px;
+      z-index: 1;
+      padding: 5px 8px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 99px;
+      color: rgba(255,255,255,.8);
+      background: rgba(8,9,8,.58);
+      font-size: .55rem;
+      backdrop-filter: blur(7px);
+    }
+
+    /* Stats-style panel: placeholders, not fabricated numbers */
+    .stats-panel {
+      display: grid;
+      width: min(865px, 83%);
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      border: 1px solid rgba(211,166,62,.2);
+      border-radius: 15px;
+      background: rgba(12, 13, 11, .91);
+      box-shadow: 0 18px 45px rgba(0,0,0,.29);
+      backdrop-filter: blur(12px);
+    }
+    .stat-item {
+      min-height: 91px;
+      padding: 14px 18px;
+      border-right: 1px solid rgba(244,240,232,.08);
+    }
+    .stat-item:last-child { border-right: 0; }
+    .stat-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ivory);
+      font: 500 1.65rem/1.1 var(--sans);
+      letter-spacing: -.04em;
+    }
+    .stat-item span {
+      display: block;
+      max-width: 165px;
+      color: #aaa79f;
+      font-size: .59rem;
+      line-height: 1.45;
+    }
+
+    /* Credentials strip */
+    .credentials-strip {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: #0a0b0a;
+    }
+    .credentials-track {
+      display: flex;
+      width: max-content;
+      min-height: 43px;
+      align-items: center;
+      gap: 32px;
+      animation: ticker 34s linear infinite;
+    }
+    .credentials-track span {
+      color: #a7a49c;
+      font-size: .55rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .credentials-track span::after {
+      margin-left: 32px;
+      color: var(--gold);
+      content: "•";
+    }
+    @keyframes ticker {
+      to { transform: translateX(-50%); }
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      align-items: center;
+      gap: clamp(42px, 8vw, 105px);
+    }
+    .about-art {
+      position: relative;
+      display: grid;
+      min-height: 410px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(211,166,62,.18);
+      border-radius: 3px 145px 3px 3px;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(211,166,62,.1), transparent 38%),
+        linear-gradient(145deg, #171a17, #0d0f0e);
+    }
+    .about-art::before, .about-art::after {
+      position: absolute;
+      border: 1px solid rgba(211,166,62,.22);
+      border-radius: 50%;
+      content: "";
+    }
+    .about-art::before { width: 235px; height: 235px; }
+    .about-art::after { width: 320px; height: 320px; }
+    .about-monogram {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 112px;
+      height: 112px;
+      place-items: center;
+      border: 1px solid rgba(211,166,62,.64);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font: italic 500 3.5rem/1 var(--serif);
+    }
+    .art-caption {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #8e8c84;
+      font-size: .53rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .about-copy h2 {
+      margin: 0 0 18px;
+      font: 400 clamp(2.45rem, 4.9vw, 3.9rem)/1.1 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .about-copy > p { max-width: 600px; color: var(--muted); font-size: .84rem; }
+    .about-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 18px;
+      margin: 25px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .about-list li {
+      display: flex;
+      gap: 8px;
+      color: #d1cdc4;
+      font-size: .73rem;
+    }
+    .about-list li::before { color: var(--gold); content: "✦"; }
+
+    /* Treatments */
+    .treatments-section { background: #0c0e0c; }
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .treatment-card {
+      display: flex;
+      min-height: 235px;
+      flex-direction: column;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 55%), #101210;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .treatment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-gold);
+      background-color: #141612;
+    }
+    .treatment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .treatment-number {
+      color: #777970;
+      font-size: .57rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+    .treatment-glyph {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--line-gold);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font: 500 1rem/1 var(--serif);
+    }
+    .treatment-card h3 { margin: 0 0 8px; font: 500 1.22rem/1.2 var(--serif); }
+    .treatment-card p { margin: 0 0 17px; color: var(--muted); font-size: .71rem; line-height: 1.7; }
+    .treatment-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .treatment-actions button {
+      padding: 4px 0;
+      border: 0;
+      color: var(--gold-light);
+      background: transparent;
+      font-size: .66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .treatment-actions button:last-child { color: #aaa79f; }
+    .treatment-actions button:hover { color: white; }
+    .section-note { margin: 20px 0 0; color: var(--muted-dark); font-size: .68rem; }
+
+    /* Appointment callout */
+    .appointment-band {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 25px;
+      padding: clamp(25px, 4.5vw, 48px);
+      border: 1px solid var(--line-gold);
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at 90% 50%, rgba(211,166,62,.1), transparent 35%),
+        #101210;
+    }
+    .appointment-band h2 {
+      max-width: 700px;
+      margin: 0 0 8px;
+      font: 400 clamp(2rem, 4vw, 3.1rem)/1.12 var(--serif);
+    }
+    .appointment-band p { max-width: 620px; margin: 0; color: var(--muted); font-size: .77rem; }
+
+    /* Doctors */
+    .doctor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .doctor-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--black-soft); }
+    .doctor-art {
+      position: relative;
+      display: grid;
+      height: 218px;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 115%, #33362e 0 31%, transparent 31.5%),
+        radial-gradient(circle at 50% 42%, #262a24 0 19%, transparent 19.5%),
+        linear-gradient(145deg, #1a1d19, #111311);
+    }
+    .doctor-art::after {
+      position: absolute;
+      right: 12px;
+      bottom: 11px;
+      padding: 5px 7px;
+      border: 1px solid rgba(211,166,62,.24);
+      border-radius: 99px;
+      color: #c6b585;
+      background: rgba(8,9,8,.58);
+      content: "PHOTO TO BE ADDED";
+      font-size: .48rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+    .doctor-initial {
+      display: grid;
+      width: 61px;
+      height: 61px;
+      place-items: center;
+      border: 1px solid rgba(211,166,62,.4);
+      border-radius: 50%;
+      color: var(--gold-light);
+      background: rgba(8,9,8,.5);
+      font: italic 500 1.4rem/1 var(--serif);
+    }
+    .doctor-copy { padding: 18px; }
+    .doctor-copy small {
+      color: var(--gold);
+      font-size: .56rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .doctor-copy h3 { margin: 8px 0; font: 500 1.18rem/1.2 var(--serif); }
+    .doctor-copy p { min-height: 42px; margin: 0 0 13px; color: var(--muted); font-size: .69rem; }
+
+    /* Before / after */
+    .results-section {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 8% 50%, rgba(37,74,63,.23), transparent 43%),
+        #0c0e0c;
+    }
+    .results-layout {
+      display: grid;
+      grid-template-columns: .77fr 1.23fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 77px);
+    }
+    .results-copy h2 {
+      margin: 0 0 16px;
+      font: 400 clamp(2.4rem, 4.6vw, 3.9rem)/1.08 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .results-copy > p:not(.eyebrow) { color: var(--muted); font-size: .79rem; }
+    .result-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 19px; }
+    .result-tab {
+      padding: 7px 10px;
+      border: 1px solid rgba(244,240,232,.2);
+      border-radius: 99px;
+      color: #c5c2ba;
+      background: transparent;
+      font-size: .6rem;
+      cursor: pointer;
+    }
+    .result-tab[aria-pressed="true"] {
+      border-color: var(--gold);
+      color: var(--black);
+      background: var(--gold);
+    }
+    .result-warning {
+      margin-top: 20px;
+      padding-left: 12px;
+      border-left: 1px solid var(--gold);
+      color: #aaa79f;
+      font-size: .66rem;
+    }
+    .comparison-shell {
+      --split: 50%;
+      position: relative;
+      min-height: 365px;
+      overflow: hidden;
+      border: 1px solid rgba(211,166,62,.28);
+      border-radius: 15px;
+      background: #191b17;
+      box-shadow: 0 24px 58px rgba(0,0,0,.27);
+    }
+    .comparison-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+    .comparison-before {
+      background:
+        radial-gradient(ellipse at 25% 52%, rgba(195,176,139,.2), transparent 31%),
+        linear-gradient(135deg, #292923, #181a17);
+    }
+    .comparison-after {
+      clip-path: inset(0 0 0 var(--split));
+      background:
+        radial-gradient(ellipse at 76% 52%, rgba(211,166,62,.18), transparent 31%),
+        linear-gradient(135deg, #25352d, #141714);
+    }
+    .comparison-placeholder {
+      position: absolute;
+      top: 50%;
+      width: min(185px, 36%);
+      padding: 14px 11px;
+      border: 1px dashed rgba(211,166,62,.42);
+      border-radius: 11px;
+      color: #e0d4b4;
+      background: rgba(8,9,8,.54);
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+    .comparison-before .comparison-placeholder { left: 25%; }
+    .comparison-after .comparison-placeholder { left: 75%; }
+    .comparison-placeholder strong { display: block; font-size: .66rem; }
+    .comparison-placeholder small { display: block; margin-top: 5px; color: #aaa79f; font-size: .57rem; line-height: 1.45; }
+    .comparison-label {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      padding: 6px 9px;
+      border: 1px solid rgba(244,240,232,.16);
+      border-radius: 99px;
+      color: var(--ivory);
+      background: rgba(8,9,8,.66);
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .comparison-label.before { left: 13px; }
+    .comparison-label.after { right: 13px; }
+    .comparison-divider {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 1px;
+      background: rgba(255,255,255,.8);
+      pointer-events: none;
+    }
+    .comparison-handle {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: var(--split);
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgba(211,166,62,.8);
+      border-radius: 50%;
+      color: var(--black);
+      background: var(--gold-light);
+      box-shadow: 0 5px 20px rgba(0,0,0,.3);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .comparison-range {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    .comparison-shell:focus-within { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    .comparison-caption { margin: 11px 0 0; color: var(--muted-dark); font-size: .63rem; text-align: right; }
+
+    /* Technology */
+    .demo-banner {
+      display: flex;
+      gap: 11px;
+      margin: -16px 0 24px;
+      padding: 13px 15px;
+      border: 1px solid rgba(211,166,62,.23);
+      border-radius: 10px;
+      color: #c8bc9c;
+      background: rgba(211,166,62,.05);
+      font-size: .68rem;
+    }
+    .demo-banner strong { display: block; margin-bottom: 2px; color: var(--gold-light); }
+    .technology-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .technology-card {
+      min-height: 148px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,.03), transparent 60%), #101210;
+    }
+    .technology-number {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--gold);
+      font-size: .56rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+    .technology-card h3 { margin: 0 0 6px; font: 500 1.03rem/1.25 var(--serif); }
+    .technology-card p { margin: 0; color: var(--muted); font-size: .66rem; }
+
+    /* Testimonials placeholders */
+    .stories-section { background: #0d0f0d; }
+    .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .story-slot {
+      min-height: 175px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #111311;
+    }
+    .story-mark { display: block; margin-bottom: 22px; color: var(--gold); font: italic 1.7rem/1 var(--serif); }
+    .story-slot h3 { margin: 0 0 7px; font: 500 1.12rem/1.2 var(--serif); }
+    .story-slot p { margin: 0; color: var(--muted); font-size: .68rem; }
+
+    /* FAQ */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: clamp(32px, 7vw, 85px);
+    }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
+      position: relative;
+      padding: 17px 35px 17px 0;
+      color: #e8e4dc;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      position: absolute;
+      top: 13px;
+      right: 3px;
+      color: var(--gold);
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 640px; margin: 0 0 16px; color: var(--muted); font-size: .72rem; }
+
+    /* Contact */
+    .contact-section {
+      background:
+        radial-gradient(ellipse at 90% 50%, rgba(37,74,63,.21), transparent 40%),
+        #0b0d0b;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 50px;
+    }
+    .contact-list { display: grid; gap: 14px; }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 91px 1fr;
+      gap: 12px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-row dt {
+      color: var(--gold);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .contact-row dd { margin: 0; color: #d3d0c8; font-size: .74rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .contact-actions .button { min-height: 42px; padding-inline: 14px; font-size: .69rem; }
+    .map-placeholder {
+      position: relative;
+      display: flex;
+      min-height: 320px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid rgba(211,166,62,.2);
+      border-radius: 14px;
+      background:
+        linear-gradient(28deg, transparent 47%, rgba(244,240,232,.06) 48% 49%, transparent 50%),
+        linear-gradient(117deg, transparent 47%, rgba(244,240,232,.05) 48% 49%, transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 42px, rgba(244,240,232,.04) 43px 44px),
+        repeating-linear-gradient(90deg, transparent 0 42px, rgba(244,240,232,.04) 43px 44px),
+        #111713;
+      text-align: center;
+    }
+    .map-pin {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 13px;
+      place-items: center;
+      border: 1px solid rgba(211,166,62,.65);
+      border-radius: 50% 50% 50% 3px;
+      color: var(--gold-light);
+      background: rgba(8,9,8,.6);
+      transform: rotate(-45deg);
+    }
+    .map-pin span { transform: rotate(45deg); }
+    .map-placeholder strong { font: 500 1.25rem/1.3 var(--serif); }
+    .map-placeholder p { max-width: 330px; margin: 8px 0 16px; color: var(--muted); font-size: .68rem; }
+    .map-placeholder .button { min-height: 40px; font-size: .68rem; }
+
+    /* Footer */
+    .site-footer { padding: 25px 0; border-top: 1px solid var(--line); color: #8f9089; background: #080908; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-row p { margin: 0; font-size: .63rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a, .footer-links button {
+      padding: 0;
+      border: 0;
+      color: #a5a49d;
+      background: transparent;
+      font-size: .63rem;
+      cursor: pointer;
+    }
+    .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); }
+
+    /* Dialogs */
+    dialog {
+      width: min(720px, calc(100% - 28px));
+      max-height: min(88vh, 850px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid rgba(211,166,62,.25);
+      border-radius: 19px;
+      color: var(--ivory);
+      background: #101210;
+      box-shadow: 0 28px 100px rgba(0,0,0,.68);
+    }
+    dialog::backdrop { background: rgba(0,0,0,.76); backdrop-filter: blur(6px); }
+    dialog[open] { animation: dialog-in .2s ease both; }
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(9px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dialog-inner { padding: clamp(22px, 5vw, 38px); }
+    .dialog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 19px; }
+    .dialog-top h2 { margin: 0 0 7px; font: 400 clamp(1.9rem, 5vw, 2.8rem)/1.1 var(--serif); letter-spacing: -.035em; }
+    .dialog-top p:last-child { margin-bottom: 0; color: var(--muted); font-size: .73rem; }
+    .dialog-eyebrow { margin-bottom: 8px; }
+    .dialog-close {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ivory);
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .dialog-close:hover { border-color: var(--gold); color: var(--gold-light); }
+    .demo-disclaimer {
+      margin: 0 0 18px;
+      padding: 12px 13px;
+      border: 1px solid rgba(211,166,62,.23);
+      border-radius: 9px;
+      color: #c8bc9c;
+      background: rgba(211,166,62,.05);
+      font-size: .67rem;
+    }
+
+    /* Booking wizard */
+    .booking-progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 20px; }
+    .progress-step {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted-dark);
+      font-size: .63rem;
+      text-align: center;
+    }
+    .progress-step.active { border-color: var(--gold); color: var(--gold-light); }
+    .booking-step[hidden], .booking-confirmation[hidden] { display: none; }
+    .booking-step h3 { margin: 0 0 14px; font: 500 1.22rem var(--serif); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #d8d4cb; font-size: .68rem; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 11px;
+      border: 1px solid rgba(244,240,232,.18);
+      border-radius: 8px;
+      color: var(--ivory);
+      background: #090b09;
+      font-size: .73rem;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #74756e; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid rgba(211,166,62,.23); border-color: var(--gold); }
+    .field option { color: var(--ivory); background: #101210; }
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 13px 0 16px;
+      color: var(--muted);
+      font-size: .65rem;
+    }
+    .consent input { margin-top: 4px; accent-color: var(--gold); }
+    .wizard-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-top: 17px; }
+    .booking-review {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .review-item { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #0b0d0b; }
+    .review-item small { display: block; margin-bottom: 3px; color: var(--gold); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; }
+    .review-item strong { display: block; overflow-wrap: anywhere; color: #e1ddd4; font-size: .69rem; font-weight: 500; }
+    .booking-confirmation {
+      padding: 21px;
+      border: 1px solid var(--line-gold);
+      border-radius: 12px;
+      background: rgba(37,74,63,.19);
+    }
+    .booking-confirmation h3 { margin: 0 0 7px; font: 500 1.4rem var(--serif); }
+    .booking-confirmation p { color: #c1c0b8; font-size: .74rem; }
+
+    /* Contact options */
+    .contact-option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .contact-option {
+      display: flex;
+      min-height: 132px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ivory);
+      background: #0b0d0b;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .contact-option:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .contact-option svg { width: 22px; height: 22px; color: var(--gold-light); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-option strong { display: block; font: 500 1rem var(--serif); }
+    .contact-option small { display: block; margin-top: 3px; color: var(--muted); font-size: .58rem; }
+    .contact-panel-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+    .contact-panel-detail { padding: 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: .65rem; }
+    .contact-panel-detail strong { display: block; margin-bottom: 3px; color: var(--gold-light); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Portal and admin previews */
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preview-tile { min-height: 85px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: #0b0d0b; }
+    .preview-tile strong { display: block; margin-bottom: 4px; font-size: .72rem; }
+    .preview-tile span { color: var(--muted); font-size: .62rem; }
+    .portal-tabs { display: flex; gap: 7px; margin-bottom: 16px; }
+    .portal-tab {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: #c7c4bc;
+      background: transparent;
+      font-size: .63rem;
+      cursor: pointer;
+    }
+    .portal-tab[aria-selected="true"] { border-color: var(--gold); color: var(--black); background: var(--gold); }
+    .portal-view[hidden] { display: none; }
+    .portal-status { min-height: 20px; margin: 12px 0 0; color: var(--gold-light); font-size: .68rem; }
+    .legal-copy { color: var(--muted); font-size: .75rem; }
+
+    /* Static FAQs, not AI */
+    .help-toggle {
+      position: fixed;
+      z-index: 40;
+      right: 19px;
+      bottom: 17px;
+      min-height: 44px;
+      padding: 0 15px;
+      border: 1px solid rgba(211,166,62,.58);
+      border-radius: 99px;
+      color: var(--black);
+      background: var(--gold);
+      box-shadow: 0 9px 26px rgba(0,0,0,.4);
+      font-size: .68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .help-toggle:hover { background: var(--gold-light); }
+    .help-panel {
+      position: fixed;
+      z-index: 39;
+      right: 19px;
+      bottom: 74px;
+      width: min(340px, calc(100% - 28px));
+      padding: 17px;
+      border: 1px solid var(--line-gold);
+      border-radius: 14px;
+      background: #101210;
+      box-shadow: 0 18px 55px rgba(0,0,0,.55);
+    }
+    .help-panel[hidden] { display: none; }
+    .help-panel h2 { margin: 0 0 4px; font: 500 1.25rem var(--serif); }
+    .help-panel > p { margin: 0 0 11px; color: var(--muted); font-size: .63rem; }
+    .help-panel details { padding: 9px 0; border-top: 1px solid var(--line); }
+    .help-panel summary { color: #e5e1d8; font-size: .68rem; font-weight: 600; cursor: pointer; }
+    .help-panel details p { margin: 6px 0 0; color: var(--muted); font-size: .65rem; }
+    .toast {
+      position: fixed;
+      z-index: 100;
+      bottom: 20px;
+      left: 50%;
+      max-width: min(420px, calc(100% - 28px));
+      padding: 10px 14px;
+      border: 1px solid rgba(211,166,62,.27);
+      border-radius: 9px;
+      color: var(--ivory);
+      background: #151815;
+      box-shadow: 0 12px 35px rgba(0,0,0,.5);
+      font-size: .68rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Reveal animation */
+    .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1060px) {
+      .main-nav { gap: 14px; }
+      .main-nav ul { gap: 13px; }
+      .main-nav a, .phone-link, .portal-link { font-size: .63rem; }
+      .nav-actions { gap: 10px; }
+      .hero-copy { width: 56%; }
+      .hero-copy h1 { font-size: clamp(3.4rem, 7vw, 5.5rem); }
+    }
+    @media (max-width: 900px) {
+      .menu-toggle { display: grid; }
+      .main-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 0 0 14px 14px;
+        background: #0c0e0c;
+        box-shadow: 0 18px 30px rgba(0,0,0,.38);
+      }
+      .main-nav.is-open { display: flex; flex-direction: column; }
+      .main-nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 15px; }
+      .main-nav a { display: inline-block; padding: 9px 0; font-size: .74rem; }
+      .nav-actions { justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+      .phone-link, .portal-link { font-size: .72rem; }
+      .hero { min-height: 720px; }
+      .hero-copy { width: 58%; }
+      .stats-panel { width: min(850px, 90%); }
+      .results-layout { grid-template-columns: 1fr; gap: 26px; }
+      .results-copy { max-width: 700px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, var(--container)); }
+      .section { padding: 76px 0; }
+      .section-heading { margin-bottom: 31px; }
+      .hero { min-height: 0; padding-bottom: 0; }
+      .hero-media {
+        position: relative;
+        z-index: 0;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        width: min(100% - 36px, 520px);
+        height: min(75vw, 405px);
+        min-height: 280px;
+        margin: 18px auto 0;
+        border: 1px solid rgba(211,166,62,.2);
+        border-radius: 3px 100px 3px 3px;
+      }
+      .hero-media::after {
+        background: linear-gradient(0deg, rgba(8,9,8,.46), transparent 38%);
+      }
+      .hero-layout {
+        min-height: 0;
+        padding-top: 29px;
+        padding-bottom: 23px;
+      }
+      .hero-copy { width: 100%; margin-top: 0; padding-bottom: 26px; }
+      .hero-copy h1 { max-width: 570px; font-size: clamp(3.35rem, 12.8vw, 5rem); }
+      .hero-description { max-width: 560px; }
+      .stats-panel { width: 100%; grid-template-columns: 1fr 1fr; }
+      .stat-item { min-height: 80px; padding: 12px 13px; }
+      .stat-item:nth-child(2) { border-right: 0; }
+      .stat-item:nth-child(-n+2) { border-bottom: 1px solid rgba(244,240,232,.08); }
+      .stat-item strong { font-size: 1.4rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 31px; }
+      .about-art { min-height: 310px; }
+      .treatment-grid { grid-template-columns: 1fr 1fr; }
+      .doctor-grid { grid-template-columns: 1fr; }
+      .doctor-card { display: grid; grid-template-columns: .8fr 1.2fr; }
+      .doctor-art { height: 100%; min-height: 190px; }
+      .technology-grid { grid-template-columns: 1fr 1fr; }
+      .story-grid { grid-template-columns: 1fr; }
+      .faq-layout { grid-template-columns: 1fr; gap: 8px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .map-placeholder { min-height: 280px; }
+      .appointment-band { grid-template-columns: 1fr; }
+      .appointment-band .button { justify-self: start; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .nav-shell { min-height: 68px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .hero-copy h1 { font-size: clamp(3.15rem, 14vw, 4.2rem); }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-pills { gap: 5px; }
+      .hero-pill { font-size: .51rem; }
+      .about-list { grid-template-columns: 1fr; gap: 9px; }
+      .treatment-grid { grid-template-columns: 1fr; }
+      .treatment-card { min-height: 210px; }
+      .doctor-card { grid-template-columns: 1fr; }
+      .doctor-art { height: 185px; min-height: 185px; }
+      .technology-grid { grid-template-columns: 1fr; }
+      .comparison-shell { min-height: 295px; }
+      .comparison-placeholder { width: 40%; padding: 10px 6px; }
+      .comparison-placeholder strong { font-size: .58rem; }
+      .comparison-placeholder small { font-size: .52rem; }
+      .contact-row { grid-template-columns: 73px 1fr; }
+      .form-grid, .contact-option-grid, .contact-panel-details, .preview-grid, .booking-review {
+        grid-template-columns: 1fr;
+      }
+      .field.full { grid-column: auto; }
+      .help-toggle { right: 12px; bottom: 12px; }
+      .help-panel { right: 12px; bottom: 66px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-shell">
+      <a class="brand" href="#home" aria-label="Clinic Name home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-copy">
+          <strong>CLINIC NAME</strong>
+          <small>Dental studio</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
+        <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#treatments">Treatments</a></li>
+          <li><a href="#doctors">Doctors</a></li>
+          <li><a href="#results">Before &amp; After</a></li>
+          <li><a href="#technology">Technology</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="phone-link" type="button" data-contact="phone" id="headerPhone">Clinic phone</button>
+          <button class="button button-small" type="button" data-open-booking>
+            Book consultation <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1500&amp;q=85"
+          alt="Illustrative stock portrait; not a clinic patient or a treatment result"
+          fetchpriority="high">
+        <span class="photo-disclaimer">Illustrative stock photo · not a patient</span>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Dental care, considered</p>
+
+          <div class="hero-pills" aria-label="Demo content notices">
+            <span class="hero-pill">Clinic details · pending</span>
+            <span class="hero-pill">Credentials · verify</span>
+            <span class="hero-pill">Patient images · consent required</span>
+          </div>
+
+          <h1>The smile you <em>begin waiting for.</em></h1>
+
+          <p class="hero-description">
+            A considered introduction to dental care, with space for clear
+            conversations, thoughtful planning and your comfort.
+          </p>
+
+          <div class="hero-actions">
+            <button class="button" type="button" data-open-booking>
+              Request an appointment <span aria-hidden="true">→</span>
+            </button>
+            <a class="button button-outline" href="#treatments">View treatments</a>
+            <button class="button button-quiet" type="button" data-open-contact>
+              Contact us <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="hero-note">
+            <span class="hero-note-mark" aria-hidden="true">✦</span>
+            <span>Clinic identity and contact details are awaiting confirmation.</span>
+          </div>
+        </div>
+
+        <div class="stats-panel reveal" aria-label="Clinic information placeholders">
+          <div class="stat-item">
+            <strong>—</strong>
+            <span>Verified clinic experience · details needed</span>
+          </div>
+          <div class="stat-item">
+            <strong>—</strong>
+            <span>Patient feedback · approved stories only</span>
+          </div>
+          <div class="stat-item">
+            <strong>—</strong>
+            <span>Treatment timings · vary by individual</span>
+          </div>
+          <div class="stat-item">
+            <strong>—</strong>
+            <span>Professional credentials · verify before publishing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="credentials-strip" aria-label="Information requiring clinic verification">
+      <div class="credentials-track">
+        <span>Qualifications · verify before publishing</span>
+        <span>Clinic services · confirm with owner</span>
+        <span>Patient images · consent required</span>
+        <span>Equipment · clinic confirmation needed</span>
+        <span>Professional registrations · verify</span>
+        <span>Qualifications · verify before publishing</span>
+        <span>Clinic services · confirm with owner</span>
+        <span>Patient images · consent required</span>
+        <span>Equipment · clinic confirmation needed</span>
+        <span>Professional registrations · verify</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-art reveal" aria-label="Abstract clinic brand illustration">
+          <span class="about-monogram" aria-hidden="true">C</span>
+          <div class="art-caption">
+            <span>Clinic story</span>
+            <span>Owner content to be added</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <p class="eyebrow">About the clinic</p>
+          <h2>A clinic story told with clarity.</h2>
+          <p>
+            This section is reserved for the clinic’s verified history, care
+            philosophy and approach to patient comfort. Replace this text with
+            information supplied and approved by the clinic owner.
+          </p>
+          <ul class="about-list">
+            <li>Clinic approach · owner supplied</li>
+            <li>Care options · confirm availability</li>
+            <li>Doctor profiles · verify credentials</li>
+            <li>Patient information · review before launch</li>
+          </ul>
+          <a class="button button-quiet" href="#contact">Explore clinic information <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section treatments-section" id="treatments">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Treatments</p>
+          <h2>Care options, clearly introduced.</h2>
+          <p>
+            These are general treatment topics for demo purposes. The clinic’s
+            actual services are not confirmed; a qualified professional can
+            discuss what may be suitable for an individual patient.
+          </p>
+        </div>
+
+        <div class="treatment-grid" id="treatmentGrid"></div>
+        <p class="section-note">General demo information only—not medical advice or confirmation of clinic services.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Appointment request">
+      <div class="container">
+        <div class="appointment-band reveal">
+          <div>
+            <p class="eyebrow">A considered first step</p>
+            <h2>Questions are a good place to begin.</h2>
+            <p>The form is a local preview. It does not contact a clinic or reserve an appointment.</p>
+          </div>
+          <button class="button" type="button" data-open-booking>
+            Preview booking form <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Doctors</p>
+          <h2>Meet the people behind your care.</h2>
+          <p>
+            Add doctor names, professional photographs, qualifications,
+            specialities and experience only after they have been verified by
+            the clinic.
+          </p>
+        </div>
+
+        <div class="doctor-grid">
+          <article class="doctor-card reveal">
+            <div class="doctor-art" aria-hidden="true"><span class="doctor-initial">01</span></div>
+            <div class="doctor-copy">
+              <small>Profile slot 01</small>
+              <h3>Doctor profile to be added</h3>
+              <p>Verified name, qualifications and introduction needed.</p>
+              <button class="button button-quiet" type="button" data-doctor-detail>Preview profile <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+          <article class="doctor-card reveal">
+            <div class="doctor-art" aria-hidden="true"><span class="doctor-initial">02</span></div>
+            <div class="doctor-copy">
+              <small>Profile slot 02</small>
+              <h3>Doctor profile to be added</h3>
+              <p>Verified name, qualifications and introduction needed.</p>
+              <button class="button button-quiet" type="button" data-doctor-detail>Preview profile <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+          <article class="doctor-card reveal">
+            <div class="doctor-art" aria-hidden="true"><span class="doctor-initial">03</span></div>
+            <div class="doctor-copy">
+              <small>Profile slot 03</small>
+              <h3>Doctor profile to be added</h3>
+              <p>Verified name, qualifications and introduction needed.</p>
+              <button class="button button-quiet" type="button" data-doctor-detail>Preview profile <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="container results-layout">
+        <div class="results-copy reveal">
+          <p class="eyebrow">Before &amp; after</p>
+          <h2>A gallery ready for approved images.</h2>
+          <p>
+            This comparison is an interface preview only. It contains no patient
+            photographs or clinical outcomes.
+          </p>
+          <div class="result-tabs" role="group" aria-label="Comparison category">
+            <button class="result-tab" type="button" aria-pressed="true" data-category="Smile Makeover">Smile Makeover</button>
+            <button class="result-tab" type="button" aria-pressed="false" data-category="Teeth Whitening">Teeth Whitening</button>
+            <button class="result-tab" type="button" aria-pressed="false" data-category="Dental Alignment">Dental Alignment</button>
+            <button class="result-tab" type="button" aria-pressed="false" data-category="Cosmetic Dentistry">Cosmetic Dentistry</button>
+          </div>
+          <p class="result-warning">
+            Use only authentic, clinic-approved images with appropriate patient consent.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="comparison-shell" id="comparisonShell">
+            <div class="comparison-layer comparison-before" aria-hidden="true">
+              <div class="comparison-placeholder">
+                <strong>Approved image slot</strong>
+                <small>No patient image is included in this demo.</small>
+              </div>
+            </div>
+            <div class="comparison-layer comparison-after" aria-hidden="true">
+              <div class="comparison-placeholder">
+                <strong>Approved image slot</strong>
+                <small>No patient image is included in this demo.</small>
+              </div>
+            </div>
+            <span class="comparison-label before">BEFORE</span>
+            <span class="comparison-label after">AFTER</span>
+            <span class="comparison-divider" aria-hidden="true"></span>
+            <span class="comparison-handle" aria-hidden="true">↔</span>
+            <input class="comparison-range" id="comparisonRange" type="range" min="5" max="95" value="50"
+                   aria-label="Move the before and after comparison divider">
+          </div>
+          <p class="comparison-caption" id="comparisonCaption">Smile Makeover · interface preview only</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Technology showcase</p>
+          <h2>Tools introduced with clarity.</h2>
+          <p>A sample showcase structure for equipment and technology confirmed by the clinic.</p>
+        </div>
+
+        <div class="demo-banner reveal">
+          <span aria-hidden="true">ⓘ</span>
+          <div>
+            <strong>Demo categories only — availability is not confirmed.</strong>
+            No ownership, use, accuracy, safety or treatment advantage is claimed.
+          </div>
+        </div>
+
+        <div class="technology-grid">
+          <article class="technology-card reveal"><span class="technology-number">01 / CATEGORY</span><h3>Digital Dental X-ray</h3><p>Example category · confirm with clinic</p></article>
+          <article class="technology-card reveal"><span class="technology-number">02 / CATEGORY</span><h3>Intraoral Scanner</h3><p>Example category · confirm with clinic</p></article>
+          <article class="technology-card reveal"><span class="technology-number">03 / CATEGORY</span><h3>Dental Microscope</h3><p>Example category · confirm with clinic</p></article>
+          <article class="technology-card reveal"><span class="technology-number">04 / CATEGORY</span><h3>Modern Dental Equipment</h3><p>Example category · confirm with clinic</p></article>
+          <article class="technology-card reveal"><span class="technology-number">05 / CATEGORY</span><h3>Digital Smile Design</h3><p>Example category · confirm with clinic</p></article>
+          <article class="technology-card reveal"><span class="technology-number">06 / CATEGORY</span><h3>Advanced Dental Imaging</h3><p>Example category · confirm with clinic</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stories-section" id="stories">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Patient stories</p>
+          <h2>Real voices, shared with permission.</h2>
+          <p>No testimonials are fabricated here. Add patient stories only with appropriate permission and clinic approval.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-slot reveal"><span class="story-mark">01</span><h3>Approved patient story</h3><p>Story content to be supplied and approved by the clinic and patient.</p></article>
+          <article class="story-slot reveal"><span class="story-mark">02</span><h3>Approved patient story</h3><p>Story content to be supplied and approved by the clinic and patient.</p></article>
+          <article class="story-slot reveal"><span class="story-mark">03</span><h3>Approved patient story</h3><p>Story content to be supplied and approved by the clinic and patient.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Helpful information</p>
+          <h2>A few things you may be wondering.</h2>
+          <p>General demo FAQs. For personal concerns, speak with a qualified dental professional.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary>Does this form make a real appointment?</summary>
+            <p>No. It displays a local demo confirmation only. It does not send information, reserve a time or contact a clinic.</p>
+          </details>
+          <details>
+            <summary>Are the doctors and services confirmed?</summary>
+            <p>No. Doctor profiles and clinic services need to be supplied and verified by the clinic owner.</p>
+          </details>
+          <details>
+            <summary>Does the gallery show real patient results?</summary>
+            <p>No. It contains empty image slots and no clinical outcomes.</p>
+          </details>
+          <details>
+            <summary>Does this site diagnose or recommend treatment?</summary>
+            <p>No. The information is general and is not a substitute for an assessment by a qualified dental professional.</p>
+          </details>
+          <details>
+            <summary>What should I do about urgent symptoms?</summary>
+            <p>Contact a qualified dental professional promptly. If you believe it is an emergency, use your local emergency care service.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Here when you’re ready.</h2>
+          <p>Contact details and clinic hours are intentionally left for the owner to supply.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <dl class="contact-list">
+              <div class="contact-row"><dt>Clinic</dt><dd data-contact-value="name">Clinic name to be confirmed</dd></div>
+              <div class="contact-row"><dt>Address</dt><dd data-contact-value="address">Verified address to be added</dd></div>
+              <div class="contact-row"><dt>Phone</dt><dd data-contact-value="phone">Phone number to be added</dd></div>
+              <div class="contact-row"><dt>Email</dt><dd data-contact-value="email">Email address to be added</dd></div>
+              <div class="contact-row"><dt>Hours</dt><dd data-contact-value="hours">Opening hours to be confirmed</dd></div>
+            </dl>
+            <div class="contact-actions">
+              <button class="button" type="button" data-contact="phone">Call clinic</button>
+              <button class="button button-outline" type="button" data-contact="whatsapp">WhatsApp</button>
+              <button class="button button-outline" type="button" data-contact="directions">Directions</button>
+            </div>
+          </div>
+
+          <div class="map-placeholder reveal" aria-label="Map placeholder; no clinic address supplied">
+            <span class="map-pin" aria-hidden="true"><span>•</span></span>
+            <strong>Location to be confirmed</strong>
+            <p>A verified clinic address is needed before a map or directions link can be added.</p>
+            <button class="button button-outline" type="button" data-contact="directions">Directions unavailable in demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Clinic Name · Demo website</p>
+      <div class="footer-links">
+        <button type="button" data-open-portal>Patient portal preview</button>
+        <button type="button" data-open-admin>Admin preview</button>
+        <button type="button" data-open-privacy>Privacy notice</button>
+        <button type="button" data-open-terms>Terms</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local-only appointment form -->
+  <dialog id="bookingDialog" aria-labelledby="bookingTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Appointment request · demo</p>
+          <h2 id="bookingTitle">Start with a conversation.</h2>
+          <p>This form is a local interface preview, not a real booking system.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="bookingDialog" aria-label="Close booking form">×</button>
+      </div>
+
+      <p class="demo-disclaimer">
+        Please use sample information only. Nothing is transmitted or saved.
+        Date and time preferences are not checked against clinic availability.
+      </p>
+
+      <div class="booking-progress" aria-label="Demo booking steps">
+        <span class="progress-step active" data-progress="1">01 · Appointment</span>
+        <span class="progress-step" data-progress="2">02 · Details</span>
+        <span class="progress-step" data-progress="3">03 · Review</span>
+      </div>
+
+      <form id="bookingForm" autocomplete="off" novalidate>
+        <section class="booking-step" data-step="1">
+          <h3>Choose a preference</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookingTreatment">Treatment category</label>
+              <select id="bookingTreatment" required>
+                <option value="">Choose a category</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookingDoctor">Preferred doctor</label>
+              <select id="bookingDoctor">
+                <option>No preference</option>
+                <option>Doctor selection to be confirmed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookingDate">Preferred date</label>
+              <input id="bookingDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="bookingTime">Preferred time window</label>
+              <select id="bookingTime" required>
+                <option value="">Choose a preference</option>
+                <option>Morning preference</option>
+                <option>Afternoon preference</option>
+                <option>No preference</option>
+              </select>
+            </div>
+          </div>
+          <div class="wizard-actions">
+            <span></span>
+            <button class="button" type="button" data-next="2">Continue <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="booking-step" data-step="2" hidden>
+          <h3>Sample contact details</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookingName">Name</label>
+              <input id="bookingName" type="text" placeholder="Demo name" required>
+            </div>
+            <div class="field">
+              <label for="bookingPhone">Phone</label>
+              <input id="bookingPhone" type="tel" placeholder="Demo phone number" required>
+            </div>
+            <div class="field full">
+              <label for="bookingEmail">Email</label>
+              <input id="bookingEmail" type="email" placeholder="demo@example.com" required>
+            </div>
+            <div class="field full">
+              <label for="bookingMessage">Optional message</label>
+              <textarea id="bookingMessage" placeholder="Use sample text only"></textarea>
+            </div>
+          </div>
+          <label class="consent">
+            <input id="demoConsent" type="checkbox" required>
+            <span>I understand this is a demo. No appointment request or personal information will be sent or saved.</span>
+          </label>
+          <div class="wizard-actions">
+            <button class="button button-outline" type="button" data-back="1">Back</button>
+            <button class="button" type="button" data-next="3">Review request <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+
+        <section class="booking-step" data-step="3" hidden>
+          <h3>Review demo request</h3>
+          <div class="booking-review">
+            <div class="review-item"><small>Treatment</small><strong id="reviewTreatment">—</strong></div>
+            <div class="review-item"><small>Doctor preference</small><strong id="reviewDoctor">—</strong></div>
+            <div class="review-item"><small>Date preference</small><strong id="reviewDate">—</strong></div>
+            <div class="review-item"><small>Time preference</small><strong id="reviewTime">—</strong></div>
+            <div class="review-item"><small>Name</small><strong id="reviewName">—</strong></div>
+            <div class="review-item"><small>Email</small><strong id="reviewEmail">—</strong></div>
+          </div>
+          <p class="section-note">This preview is not a real appointment request.</p>
+          <div class="wizard-actions">
+            <button class="button button-outline" type="button" data-back="2">Back</button>
+            <button class="button" type="button" id="confirmDemoBooking">Show demo confirmation</button>
+          </div>
+        </section>
+      </form>
+
+      <div class="booking-confirmation" id="bookingConfirmation" role="status" hidden>
+        <h3>Demo confirmation</h3>
+        <p id="bookingConfirmationText">No appointment has been made.</p>
+        <p><strong>DEMO-ONLY reference · not a real booking</strong></p>
+        <button class="button button-outline" id="bookingAgain" type="button">Try the form again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contact panel -->
+  <dialog id="contactDialog" aria-labelledby="contactDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Contact the clinic</p>
+          <h2 id="contactDialogTitle">Choose how to connect.</h2>
+          <p>Actions become live after the clinic supplies verified contact details.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="contactDialog" aria-label="Close contact panel">×</button>
+      </div>
+
+      <p class="demo-disclaimer">
+        No Instagram profile, WhatsApp number or phone number has been supplied,
+        so these contact actions are currently inactive.
+      </p>
+
+      <div class="contact-option-grid">
+        <button class="contact-option" type="button" data-contact="instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.7" r=".8"></circle>
+          </svg>
+          <span><strong>Instagram</strong><small>Official clinic profile</small></span>
+        </button>
+        <button class="contact-option" type="button" data-contact="whatsapp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 11.7a8.2 8.2 0 0 1-12 7.2L4 20l1.2-4A8.2 8.2 0 1 1 20.2 11.7Z"></path>
+            <path d="M9 8.4c.4-.6.8-.5 1.1 0l.8 1.4c.2.4.1.7-.2 1l-.5.5a5.2 5.2 0 0 0 2.4 2.4l.5-.5c.3-.3.6-.4 1-.2l1.4.8c.5.3.6.7 0 1.1-.7.6-1.8.8-3 .3a8 8 0 0 1-3.6-3.6c-.5-1.2-.3-2.3.1-3.2Z"></path>
+          </svg>
+          <span><strong>WhatsApp</strong><small>Clinic conversation</small></span>
+        </button>
+        <button class="contact-option" type="button" data-contact="phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.1 3.5 9.4 7c.4.6.3 1.3-.2 1.8l-1.1 1a14 14 0 0 0 6.1 6.1l1-1.1c.5-.5 1.2-.6 1.8-.2l3.5 2.3c.6.4.8 1.2.4 1.8l-1 1.5c-.5.7-1.4 1-2.2.8C9.8 19.1 4.9 14.2 3 6.3c-.2-.8.1-1.7.8-2.2l1.5-1c.6-.4 1.4-.2 1.8.4Z"></path>
+          </svg>
+          <span><strong>Phone</strong><small>Call the clinic</small></span>
+        </button>
+      </div>
+
+      <div class="contact-panel-details">
+        <div class="contact-panel-detail"><strong>Address</strong><span data-contact-value="address">To be supplied by clinic</span></div>
+        <div class="contact-panel-detail"><strong>Opening hours</strong><span data-contact-value="hours">To be confirmed</span></div>
+        <div class="contact-panel-detail"><strong>Email</strong><span data-contact-value="email">To be supplied by clinic</span></div>
+        <div class="contact-panel-detail"><strong>Map</strong><span>Location to be confirmed</span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Treatment detail preview -->
+  <dialog id="treatmentDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow" id="detailCategory">General information</p>
+          <h2 id="detailTitle">Treatment</h2>
+          <p id="detailOverview"></p>
+        </div>
+        <button class="dialog-close" type="button" data-close="treatmentDialog" aria-label="Close treatment details">×</button>
+      </div>
+      <div class="demo-disclaimer">General information only. This content does not assess an individual or guarantee a result.</div>
+      <h3 style="font:500 1.2rem var(--serif)">What to discuss</h3>
+      <p class="legal-copy" id="detailProcedure"></p>
+      <div id="detailFaq"></div>
+      <div class="dialog-actions">
+        <button class="button" id="detailBook" type="button">Preview appointment form</button>
+        <button class="button button-outline" type="button" data-close="treatmentDialog">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Doctor profile preview -->
+  <dialog id="doctorDialog" aria-labelledby="doctorDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Doctor profile preview</p>
+          <h2 id="doctorDialogTitle">Profile details to be added.</h2>
+          <p>No identity, credentials, speciality or experience has been invented.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="doctorDialog" aria-label="Close doctor profile">×</button>
+      </div>
+      <p class="demo-disclaimer">Use clinic-approved biographies, verified qualifications and professional photos only.</p>
+      <button class="button" type="button" data-open-booking>Preview appointment form</button>
+    </div>
+  </dialog>
+
+  <!-- Patient portal preview -->
+  <dialog id="portalDialog" aria-labelledby="portalTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Patient portal · demo</p>
+          <h2 id="portalTitle">A private space for patients.</h2>
+          <p>This preview has no authentication, account creation or patient data.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="portalDialog" aria-label="Close patient portal">×</button>
+      </div>
+      <p class="demo-disclaimer">Use sample details only. Forms below do not create accounts or send information.</p>
+      <div class="portal-tabs" role="tablist" aria-label="Portal demo views">
+        <button class="portal-tab" type="button" role="tab" aria-selected="true" data-portal-tab="login">Login</button>
+        <button class="portal-tab" type="button" role="tab" aria-selected="false" data-portal-tab="register">Register</button>
+        <button class="portal-tab" type="button" role="tab" aria-selected="false" data-portal-tab="reset">Forgot password</button>
+      </div>
+
+      <form class="portal-view" data-portal-view="login" data-demo-form>
+        <div class="form-grid">
+          <div class="field full"><label for="portalLoginEmail">Email</label><input id="portalLoginEmail" type="email" placeholder="demo@example.com" required></div>
+          <div class="field full"><label for="portalLoginPassword">Password</label><input id="portalLoginPassword" type="password" placeholder="Sample password" required></div>
+        </div>
+        <button class="button" style="margin-top:14px" type="submit">Preview login</button>
+      </form>
+
+      <form class="portal-view" data-portal-view="register" data-demo-form hidden>
+        <div class="form-grid">
+          <div class="field"><label for="portalRegisterName">Name</label><input id="portalRegisterName" type="text" placeholder="Demo name" required></div>
+          <div class="field"><label for="portalRegisterEmail">Email</label><input id="portalRegisterEmail" type="email" placeholder="demo@example.com" required></div>
+          <div class="field full"><label for="portalRegisterPassword">Password</label><input id="portalRegisterPassword" type="password" placeholder="Sample password" required></div>
+        </div>
+        <button class="button" style="margin-top:14px" type="submit">Preview registration</button>
+      </form>
+
+      <form class="portal-view" data-portal-view="reset" data-demo-form hidden>
+        <div class="form-grid">
+          <div class="field full"><label for="portalResetEmail">Email</label><input id="portalResetEmail" type="email" placeholder="demo@example.com" required></div>
+        </div>
+        <button class="button" style="margin-top:14px" type="submit">Preview password reset</button>
+      </form>
+      <p class="portal-status" id="portalStatus" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Admin preview -->
+  <dialog id="adminDialog" aria-labelledby="adminTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Admin · visual preview only</p>
+          <h2 id="adminTitle">Clinic content management.</h2>
+          <p>This is not a secure admin area. There is no login, backend or patient data.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="adminDialog" aria-label="Close admin preview">×</button>
+      </div>
+      <p class="demo-disclaimer">Do not use this preview to manage real clinic content or patient information.</p>
+      <div class="preview-grid">
+        <div class="preview-tile"><strong>Appointments</strong><span>Not connected</span></div>
+        <div class="preview-tile"><strong>Patient records</strong><span>No data displayed</span></div>
+        <div class="preview-tile"><strong>Doctors and treatments</strong><span>Content preview only</span></div>
+        <div class="preview-tile"><strong>Gallery and technology</strong><span>Not connected</span></div>
+        <div class="preview-tile"><strong>Clinic details</strong><span>Awaiting owner information</span></div>
+        <div class="preview-tile"><strong>Analytics</strong><span>No analytics integration</span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Legal content placeholder</p>
+          <h2 id="privacyTitle">Privacy notice to be prepared.</h2>
+          <p>This demo does not send or store form submissions.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="privacyDialog" aria-label="Close privacy notice">×</button>
+      </div>
+      <p class="legal-copy">Before launch, replace this preview with a privacy notice appropriate to the clinic, its services and location.</p>
+    </div>
+  </dialog>
+
+  <dialog id="termsDialog" aria-labelledby="termsTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow dialog-eyebrow">Legal content placeholder</p>
+          <h2 id="termsTitle">Terms to be prepared.</h2>
+          <p>This preview is not a complete terms and conditions document.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close="termsDialog" aria-label="Close terms preview">×</button>
+      </div>
+      <p class="legal-copy">Before launch, add terms reviewed for the clinic’s location and services.</p>
+    </div>
+  </dialog>
+
+  <!-- Static FAQ helper, not represented as AI -->
+  <aside class="help-panel" id="helpPanel" hidden aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Clinic FAQs</h2>
+    <p>Static demo content · not an AI assistant or medical advice.</p>
+    <details>
+      <summary>Can I make a real appointment?</summary>
+      <p>No. The booking form is a local interface demo only.</p>
+    </details>
+    <details>
+      <summary>Can this site recommend treatment?</summary>
+      <p>No. A qualified dental professional can assess individual needs.</p>
+    </details>
+    <details>
+      <summary>What about urgent symptoms?</summary>
+      <p>Contact a qualified dental professional promptly. For emergencies, use local emergency care.</p>
+    </details>
+  </aside>
+  <button class="help-toggle" id="helpToggle" type="button" aria-expanded="false" aria-controls="helpPanel">
+    Clinic FAQs
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+      Add only clinic-owner-supplied, verified details here.
+      Contact actions stay inactive while values are blank.
+    */
+    const clinicConfig = {
+      name: "",
+      instagramUrl: "",
+      whatsappNumber: "",
+      phoneNumber: "",
+      email: "",
+      address: "",
+      hours: "",
+      directionsUrl: ""
+    };
+
+    const treatments = [
+      { id: "cleaning", name: "Dental Cleaning", group: "Preventive care", glyph: "✧", description: "General information about routine professional cleaning and oral hygiene conversations." },
+      { id: "root-canal", name: "Root Canal Treatment", group: "Endodontic care", glyph: "⌁", description: "A treatment topic to discuss with a qualified professional following assessment." },
+      { id: "braces", name: "Braces & Orthodontics", group: "Dental alignment", glyph: "≋", description: "General information about orthodontic options and individual assessment." },
+      { id: "implants", name: "Dental Implants", group: "Restorative care", glyph: "◉", description: "A restorative topic that may be discussed after an individual assessment." },
+      { id: "whitening", name: "Teeth Whitening", group: "Cosmetic care", glyph: "✦", description: "Ask a dental professional about suitability and available options." },
+      { id: "smile-makeover", name: "Smile Makeover", group: "Cosmetic care", glyph: "◌", description: "A consultation may cover personal goals, possible options and planning." },
+      { id: "cosmetic", name: "Cosmetic Dentistry", group: "Cosmetic care", glyph: "◇", description: "General information about cosmetic topics to discuss with a clinician." },
+      { id: "crowns", name: "Crowns & Bridges", group: "Restorative care", glyph: "⌂", description: "Learn about restorative options that may be discussed after an assessment." },
+      { id: "extraction", name: "Tooth Extraction", group: "General dental care", glyph: "↗", description: "Information about assessment and options when clinically appropriate." },
+      { id: "pediatric", name: "Pediatric Dentistry", group: "Family dental care", glyph: "✷", description: "General information about dental visits for children and families." },
+      { id: "gum-care", name: "Gum Care", group: "Periodontal care", glyph: "⌖", description: "A topic to discuss with a dental professional based on individual needs." },
+      { id: "prevention", name: "Preventive Dentistry", group: "Preventive care", glyph: "＋", description: "General oral health information and preventive care conversations." }
+    ];
+
+    const $ = (selector, context = document) => context.querySelector(selector);
+    const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+
+    $("#year").textContent = new Date().getFullYear();
+
+    // Fill treatment cards and booking options from the editable demo list.
+    const treatmentGrid = $("#treatmentGrid");
+    const bookingTreatment = $("#bookingTreatment");
+
+    treatments.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "treatment-card reveal";
+
+      const top = document.createElement("div");
+      top.className = "treatment-top";
+      const number = document.createElement("span");
+      number.className = "treatment-number";
+      number.textContent = `${String(index + 1).padStart(2, "0")} / ${item.group.toUpperCase()}`;
+      const glyph = document.createElement("span");
+      glyph.className = "treatment-glyph";
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = item.glyph;
+      top.append(number, glyph);
+
+      const title = document.createElement("h3");
+      title.textContent = item.name;
+      const description = document.createElement("p");
+      description.textContent = item.description;
+
+      const actions = document.createElement("div");
+      actions.className = "treatment-actions";
+      const learn = document.createElement("button");
+      learn.type = "button";
+      learn.textContent = "Learn more ↗";
+      learn.dataset.treatmentDetail = item.id;
+      const book = document.createElement("button");
+      book.type = "button";
+      book.textContent = "Book consult";
+      book.dataset.bookTreatment = item.name;
+      actions.append(learn, book);
+      card.append(top, title, description, actions);
+      treatmentGrid.append(card);
+
+      const option = document.createElement("option");
+      option.value = item.name;
+      option.textContent = item.name;
+      bookingTreatment.append(option);
+    });
+
+    // Scroll reveal for page sections and dynamically generated treatment cards.
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .1 });
+
+      $$(".reveal").forEach(element => revealObserver.observe(element));
+    } else {
+      $$(".reveal").forEach(element => element.classList.add("is-visible"));
+    }
+
+    // Update visible clinic placeholders only when the owner supplies values.
+    $$("[data-contact-value]").forEach(element => {
+      const key = element.dataset.contactValue;
+      if (clinicConfig[key]) element.textContent = clinicConfig[key];
+    });
+    if (clinicConfig.name) {
+      document.title = `${clinicConfig.name} | Dental care, considered`;
+      $$(".brand-copy strong").forEach(element => element.textContent = clinicConfig.name.toUpperCase());
+    }
+    if (clinicConfig.phoneNumber) {
+      $("#headerPhone").textContent = clinicConfig.phoneNumber;
+    }
+
+    // Sticky header and active section marker.
+    const header = $("#siteHeader");
+    const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+
+    const menuToggle = $("#menuToggle");
+    const mainNav = $("#mainNav");
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      mainNav.classList.toggle("is-open", open);
+    });
+    $$("#mainNav a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }));
+
+    const navLinks = $$("#mainNav a");
+    if ("IntersectionObserver" in window) {
+      const activeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(link => {
+            const active = link.getAttribute("href") === "#" + entry.target.id;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      $$("main section[id]").forEach(section => activeObserver.observe(section));
+    }
+
+    // Toast helper.
+    const toast = $("#toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
+    }
+
+    // Native dialog helpers.
+    function closeOtherDialogs(except) {
+      $$("dialog[open]").forEach(dialog => {
+        if (dialog !== except) dialog.close();
+      });
+    }
+    function openDialog(dialog) {
+      closeOtherDialogs(dialog);
+      if (!dialog.open) dialog.showModal();
+    }
+    $$("dialog").forEach(dialog => {
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+    $$("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        const dialog = document.getElementById(button.dataset.close);
+        if (dialog?.open) dialog.close();
+      });
+    });
+
+    // Demo booking wizard. It never sends, stores or reserves data.
+    const bookingDialog = $("#bookingDialog");
+    const bookingForm = $("#bookingForm");
+    const bookingConfirmation = $("#bookingConfirmation");
+    const bookingSteps = $$(".booking-step");
+    let currentBookingStep = 1;
+
+    function setBookingStep(step) {
+      currentBookingStep = step;
+      bookingSteps.forEach(section => {
+        section.hidden = Number(section.dataset.step) !== step;
+      });
+      $$(".progress-step").forEach(item => {
+        item.classList.toggle("active", Number(item.dataset.progress) <= step);
+      });
+    }
+
+    function openBooking(prefill = "") {
+      bookingForm.reset();
+      bookingForm.hidden = false;
+      bookingConfirmation.hidden = true;
+      setBookingStep(1);
+      if (prefill) bookingTreatment.value = prefill;
+      openDialog(bookingDialog);
+    }
+
+    $$("[data-open-booking]").forEach(button => {
+      button.addEventListener("click", () => openBooking());
+    });
+
+    treatmentGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-book-treatment]");
+      if (button) openBooking(button.dataset.bookTreatment);
+    });
+
+    const localToday = new Date();
+    localToday.setMinutes(localToday.getMinutes() - localToday.getTimezoneOffset());
+    $("#bookingDate").min = localToday.toISOString().slice(0, 10);
+
+    function validateSection(section) {
+      const invalid = $$(":invalid", section);
+      if (!invalid.length) return true;
+      invalid[0].focus();
+      invalid[0].reportValidity();
+      return false;
+    }
+
+    $$("[data-next]").forEach(button => {
+      button.addEventListener("click", () => {
+        const current = $(`[data-step="${currentBookingStep}"]`, bookingForm);
+        if (!validateSection(current)) return;
+
+        const next = Number(button.dataset.next);
+        if (next === 3) {
+          $("#reviewTreatment").textContent = bookingTreatment.value;
+          $("#reviewDoctor").textContent = $("#bookingDoctor").value;
+          $("#reviewDate").textContent = $("#bookingDate").value;
+          $("#reviewTime").textContent = $("#bookingTime").value;
+          $("#reviewName").textContent = $("#bookingName").value;
+          $("#reviewEmail").textContent = $("#bookingEmail").value;
+        }
+        setBookingStep(next);
+      });
+    });
+
+    $$("[data-back]").forEach(button => {
+      button.addEventListener("click", () => setBookingStep(Number(button.dataset.back)));
+    });
+
+    $("#confirmDemoBooking").addEventListener("click", () => {
+      const demoRef = "DEMO-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      $("#bookingConfirmationText").textContent =
+        `Preview reference ${demoRef}. This is not a real appointment request; nothing was transmitted or saved.`;
+      bookingForm.hidden = true;
+      bookingConfirmation.hidden = false;
+    });
+
+    $("#bookingAgain").addEventListener("click", () => openBooking());
+
+    // Contact panel and verified contact actions.
+    $$("[data-open-contact]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#contactDialog")));
+    });
+
+    $$("[data-contact]").forEach(button => {
+      button.addEventListener("click", () => {
+        const type = button.dataset.contact;
+
+        if (type === "instagram") {
+          if (/^https:\/\/(www\.)?instagram\.com\//i.test(clinicConfig.instagramUrl)) {
+            window.open(clinicConfig.instagramUrl, "_blank", "noopener,noreferrer");
+          } else {
+            showToast("The official Instagram profile has not been configured.");
+          }
+          return;
+        }
+
+        if (type === "whatsapp") {
+          const digits = (clinicConfig.whatsappNumber || "").replace(/\D/g, "");
+          if (digits.length >= 8) {
+            window.open(`https://wa.me/${digits}`, "_blank", "noopener,noreferrer");
+          } else {
+            showToast("The verified clinic WhatsApp number has not been configured.");
+          }
+          return;
+        }
+
+        if (type === "phone") {
+          if (clinicConfig.phoneNumber) {
+            window.location.href = `tel:${clinicConfig.phoneNumber.replace(/[^\d+]/g, "")}`;
+          } else {
+            showToast("The verified clinic phone number has not been configured.");
+          }
+          return;
+        }
+
+        if (type === "directions") {
+          if (clinicConfig.directionsUrl && /^https:\/\//i.test(clinicConfig.directionsUrl)) {
+            window.open(clinicConfig.directionsUrl, "_blank", "noopener,noreferrer");
+          } else {
+            showToast("A verified clinic address or directions link has not been configured.");
+          }
+        }
+      });
+    });
+
+    // Treatment detail preview content.
+    const treatmentDialog = $("#treatmentDialog");
+    const detailFaqData = [
+      ["What should I expect?", "A qualified dental professional can explain an assessment and possible options relevant to you."],
+      ["Is this suitable for me?", "Suitability varies. An individual assessment is needed before discussing a treatment plan."]
+    ];
+
+    treatmentGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-treatment-detail]");
+      if (!button) return;
+
+      const item = treatments.find(treatment => treatment.id === button.dataset.treatmentDetail);
+      if (!item) return;
+
+      $("#detailCategory").textContent = item.group;
+      $("#detailTitle").textContent = item.name;
+      $("#detailOverview").textContent = item.description;
+      $("#detailProcedure").textContent =
+        "A dental professional can discuss your individual needs, the general procedure, alternatives and any relevant follow-up.";
+
+      const faqContainer = $("#detailFaq");
+      faqContainer.replaceChildren();
+      detailFaqData.forEach(([question, answer]) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "detail-faq";
+        const title = document.createElement("strong");
+        title.textContent = question;
+        const copy = document.createElement("p");
+        copy.className = "legal-copy";
+        copy.textContent = answer;
+        wrapper.append(title, copy);
+        faqContainer.append(wrapper);
+      });
+
+      $("#detailBook").dataset.prefill = item.name;
+      openDialog(treatmentDialog);
+    });
+
+    $("#detailBook").addEventListener("click", event => {
+      const prefill = event.currentTarget.dataset.prefill;
+      openBooking(prefill);
+    });
+
+    // Doctor profile visual preview.
+    $$("[data-doctor-detail]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#doctorDialog")));
+    });
+
+    // Patient portal and admin preview screens.
+    $$("[data-open-portal]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#portalDialog")));
+    });
+    $$("[data-open-admin]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#adminDialog")));
+    });
+    $$("[data-open-privacy]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#privacyDialog")));
+    });
+    $$("[data-open-terms]").forEach(button => {
+      button.addEventListener("click", () => openDialog($("#termsDialog")));
+    });
+
+    // Portal tabs and local-only form feedback.
+    $$(".portal-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        const view = button.dataset.portalTab;
+        $$(".portal-tab").forEach(tab => {
+          tab.setAttribute("aria-selected", String(tab === button));
+        });
+        $$(".portal-view").forEach(form => {
+          form.hidden = form.dataset.portalView !== view;
+        });
+        $("#portalStatus").textContent = "";
+      });
+    });
+
+    $$("[data-demo-form]").forEach(form => {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        form.reset();
+        $("#portalStatus").textContent =
+          "Demo only: no account was created, no email was sent and no information was saved.";
+      });
+    });
+
+    // Before/after slider and category label.
+    const comparisonShell = $("#comparisonShell");
+    $("#comparisonRange").addEventListener("input", event => {
+      comparisonShell.style.setProperty("--split", `${event.target.value}%`);
+    });
+
+    $$(".result-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        $$(".result-tab").forEach(tab => tab.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        $("#comparisonCaption").textContent =
+          `${button.dataset.category} · interface preview only`;
+      });
+    });
+
+    // Static FAQ panel, deliberately not represented as AI.
+    const helpToggle = $("#helpToggle");
+    const helpPanel = $("#helpPanel");
+    helpToggle.addEventListener("click", () => {
+      const open = helpToggle.getAttribute("aria-expanded") !== "true";
+      helpToggle.setAttribute("aria-expanded", String(open));
+      helpPanel.hidden = !open;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !helpPanel.hidden) {
+        helpPanel.hidden = true;
+        helpToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>
+```
+
+The contact actions will activate once real clinic details are added in `clinicConfig`. Booking, patient portal, admin, and FAQs are clearly marked previews; none of them sends or stores information.
